@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 
-dataset = pd.read_csv(r"D:\AI ML documents\emp_sal.csv")
+dataset = pd.read_csv(r"D:\AI ML documents\Emp_salary_Data.csv")
 
 X = dataset.iloc[:, 1:2].values
 y = dataset.iloc[:, 2].values
@@ -35,3 +35,28 @@ plt.title('Truth or Bluff (Polynomial Regression)')
 plt.xlabel('Position level')
 plt.ylabel('Salary')
 plt.show()
+
+# predicton 
+lin_model_pred = lin_reg.predict([[6.5]])
+lin_model_pred
+
+poly_model_pred = lin_reg_2.predict(poly_reg.fit_transform([[6.5]]))
+poly_model_pred
+
+# SVR model 
+from sklearn.svm import SVR
+svr_reg = SVR()
+svr_reg.fit(X, y)
+
+svr_model_pred = svr_reg.predict([[6.5]])
+svr_model_pred 
+
+# knn regression model 
+from sklearn.neighbors import KNeighborsRegressor
+knn_reg = KNeighborsRegressor(n_neighbors=4)
+knn_reg.fit(X,y)
+
+knn_model_pred = knn_reg.predict([[6.5]]) 
+knn_model_pred
+
+# It work in pending 
