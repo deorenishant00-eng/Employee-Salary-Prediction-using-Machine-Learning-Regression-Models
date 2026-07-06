@@ -59,4 +59,18 @@ knn_reg.fit(X,y)
 knn_model_pred = knn_reg.predict([[6.5]]) 
 knn_model_pred
 
-# It work in pending 
+# dtr model 
+from sklearn.tree import DecisionTreeRegressor
+dt_reg = DecisionTreeRegressor()
+dt_reg.fit(X,y)
+
+dt_model_pred = dt_reg.predict([[6.5]]) 
+dt_model_pred 
+
+# rfr model 
+from sklearn.ensemble import RandomForestRegressor
+rf_reg = RandomForestRegressor(random_state=0)
+rf_reg.fit(X,y)
+
+rf_model_pred = rf_reg.predict([[6.5]])
+rf_model_pred
